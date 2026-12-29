@@ -1,0 +1,39 @@
+# Perism user configuration
+# Copy to the platform's Perism config directory as perism.toml.
+# This file contains preferences only. Never put passwords, tokens,
+# cookies, recovery codes, or encryption keys here.
+
+[appearance]
+mode = "glass" # glass | blur | solid
+base = "#171717"
+accent = "#A51D32"
+warm_tint = "#6B5E2E"
+gradient_direction = "bottom-to-top"
+gradient_strength = 0.08
+opacity = 0.90
+blur_strength = 18
+corner_radius = 16
+shadow = "soft"
+
+[layout]
+tab_position = "left" # left | top | right
+sidebar_width = 248
+compact_mode = false
+show_bookmarks_bar = false
+show_status_bar = false
+
+[motion]
+preset = "subtle" # off | subtle | full
+reduced_motion = "system"
+
+[performance]
+memory_saver = true
+sleep_background_tabs = true
+hardware_acceleration = "auto"
+limit_animated_backgrounds = true
+
+[privacy]
+tracking_protection = "balanced" # off | balanced | strict
+block_third_party_cookies = true
+https_only = false
+send_diagnostics = false
