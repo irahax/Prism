@@ -29,7 +29,7 @@
     document.documentElement.style.setProperty("--opacity", settings.opacity / 100);
     document.documentElement.style.setProperty("--blur", settings.blur + "px");
     document.documentElement.style.setProperty("--radius", settings.radius + "px");
-    document.documentElement.style.setProperty("--tint-strength", (settings.gradient / 100).toFixed(2));
+    document.documentElement.style.setProperty("--tint-opacity", settings.gradient + "%");
     $("accentSwatch").style.background = settings.accent;
     $("gradientValue").textContent = settings.gradient + "%";
     $("opacityValue").textContent = settings.opacity + "%";
