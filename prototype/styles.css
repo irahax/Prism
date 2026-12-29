@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* System fonts only: no remote font request or extra runtime dependency. */
 :root{color-scheme:dark;--base:#171717;--surface:#202020;--surface-2:#252525;--text:#f2eee8;--muted:#918b84;--line:rgba(255,255,255,.075);--accent:#a51d32;--warm:#6b5e2e;--radius:18px;--blur:12px;--opacity:.9;--density:1;--sidebar-width:68px}
 *{box-sizing:border-box}
 html{min-width:320px;background:#111}
@@ -70,3 +70,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:3px;cursor:pointe
 @media(max-width:800px){.app-shell{grid-template-columns:64px minmax(0,1fr)}.rail{padding:18px 9px}.brand{justify-content:center;padding:0;margin-bottom:30px}.brand-name,.rail-label,.rail-item span:not(.rail-icon),.profile-chip>span:not(.avatar),.build-tag{display:none}.rail-item{justify-content:center;padding:0}.rail-icon{font-size:18px}.profile-chip{justify-content:center;padding:12px 0}.main{padding:0 17px}.content-grid{grid-template-columns:1fr}.preview-column{grid-row:1}.preview-sticky{position:static}.browser-preview{height:280px}.config-card{display:none}.preview-caption{margin-bottom:4px}.page-heading{padding:26px 0 22px}.heading-mark{font-size:38px;padding-right:2%}}
 @media(max-width:480px){.main{padding:0 12px}.page-heading p{max-width:260px;line-height:1.5}.heading-mark{display:none}.panel{padding:15px}.mode-grid{gap:6px}.mode-card{padding:6px}.mode-art{height:47px}.mode-name{font-size:10px}.mode-name small{font-size:8px}.color-row{grid-template-columns:1fr}.color-control{padding:8px}.range-row{grid-template-columns:1fr 1.1fr 38px;gap:8px}.segmented button{padding:6px 7px}.option-row{gap:7px}.segmented.small button{padding:5px 6px}.footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+.app-shell[data-tab-position=right] .preview-sidebar{order:2;border-right:0;border-left:1px solid var(--line)}
+.app-shell[data-tab-position=top] .preview-body{flex-direction:column}
+.app-shell[data-tab-position=top] .preview-sidebar{width:100%;height:28px;flex-direction:row;justify-content:flex-start;padding:2px 8px;border-right:0;border-bottom:1px solid var(--line)}
+.app-shell[data-tab-position=top] .mini-spacer{flex:1}
+.app-shell[data-motion=off] *, .app-shell[data-motion=off] *:before, .app-shell[data-motion=off] *:after{transition:none!important;animation:none!important}
