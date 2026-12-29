@@ -21,12 +21,15 @@
   function apply() {
     root.dataset.mode = settings.mode;
     root.dataset.density = settings.density;
+    root.dataset.tabPosition = settings.position;
+    root.dataset.motion = settings.motion ? "on" : "off";
     document.documentElement.style.setProperty("--accent", settings.accent);
     document.documentElement.style.setProperty("--warm", settings.warm);
     document.documentElement.style.setProperty("--base", settings.base);
     document.documentElement.style.setProperty("--opacity", settings.opacity / 100);
     document.documentElement.style.setProperty("--blur", settings.blur + "px");
     document.documentElement.style.setProperty("--radius", settings.radius + "px");
+    document.documentElement.style.setProperty("--tint-strength", (settings.gradient / 100).toFixed(2));
     $("accentSwatch").style.background = settings.accent;
     $("gradientValue").textContent = settings.gradient + "%";
     $("opacityValue").textContent = settings.opacity + "%";
