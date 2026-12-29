@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Perism Browser — a calm, deeply personal browser.">
+  <title>Perism — Browser settings</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-mode="glass">
+    <aside class="rail">
+      <a class="brand" href="#" aria-label="Perism home">
+        <span class="brand-mark">✳</span>
+        <span class="brand-name">perism</span>
+      </a>
+      <div class="rail-group">
+        <span class="rail-label">BROWSER</span>
+        <button class="rail-item" data-page="home"><span class="rail-icon">⌂</span><span>Home</span></button>
+        <button class="rail-item" data-page="workspaces"><span class="rail-icon">▦</span><span>Workspaces</span></button>
+        <button class="rail-item" data-page="bookmarks"><span class="rail-icon">♡</span><span>Bookmarks</span></button>
+        <button class="rail-item" data-page="downloads"><span class="rail-icon">↓</span><span>Downloads</span></button>
+      </div>
+      <div class="rail-group">
+        <span class="rail-label">PERSONALIZE</span>
+        <button class="rail-item active" data-page="appearance"><span class="rail-icon">◐</span><span>Appearance</span></button>
+        <button class="rail-item" data-page="behavior"><span class="rail-icon">⌘</span><span>Behavior</span></button>
+        <button class="rail-item" data-page="privacy"><span class="rail-icon">◇</span><span>Privacy</span></button>
+        <button class="rail-item" data-page="profiles"><span class="rail-icon">♙</span><span>Profiles</span></button>
+      </div>
+      <div class="rail-bottom">
+        <div class="profile-chip"><span class="avatar">r</span><span><b>Local profile</b><small>Only on this device</small></span><span class="dots">···</span></div>
+        <div class="build-tag"><span class="status-dot"></span> UI prototype <span>0.1</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Settings</span><i>/</i><b id="crumbCurrent">Appearance</b></div>
+        <div class="top-actions">
+          <button class="icon-button" title="Search settings" aria-label="Search settings">⌕</button>
+          <button class="icon-button" title="Help" aria-label="Help">?</button>
+          <span class="avatar tiny">r</span>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> MAKE YOURSELF AT HOME</div>
+          <h1>Make it <em>yours.</em></h1>
+          <p>Little details, big personality. Shape Perism around the way you browse.</p>
+        </div>
+        <div class="heading-mark">✳</div>
+      </section>
+
+      <div class="content-grid">
+        <section class="settings-column">
+          <section class="panel">
+            <div class="panel-heading">
+              <div><span class="section-kicker">01 / MATERIAL</span><h2>Choose your atmosphere</h2><p>Switch the feel of your browser chrome.</p></div>
+              <span class="live-pill"><i></i> LIVE PREVIEW</span>
+            </div>
+            <div class="mode-grid" role="group" aria-label="Appearance mode">
+              <button class="mode-card selected" data-mode-choice="glass">
+                <span class="mode-art art-glass"><span></span><i></i></span>
+                <span class="mode-name">Glass <small>Light, layered, airy</small></span><span class="check">✓</span>
+              </button>
+              <button class="mode-card" data-mode-choice="blur">
+                <span class="mode-art art-blur"><span></span><i></i></span>
+                <span class="mode-name">Blur <small>Soft, frosted, calm</small></span><span class="check">✓</span>
+              </button>
+              <button class="mode-card" data-mode-choice="solid">
+                <span class="mode-art art-solid"><span></span><i></i></span>
+                <span class="mode-name">Solid <small>Quiet, crisp, efficient</small></span><span class="check">✓</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div><span class="section-kicker">02 / COLOR STORY</span><h2>Your colors</h2><p>A little warmth goes a long way.</p></div>
+            </div>
+            <div class="color-row">
+              <label class="color-control"><span class="swatch" id="accentSwatch"></span><span><b>Accent color</b><small>Buttons, focus and highlights</small></span><input id="accentColor" type="color" value="#a51d32" aria-label="Accent color"></label>
+              <label class="color-control"><span class="swatch warm"></span><span><b>Warm tint</b><small>Subtle ambient color</small></span><input id="warmColor" type="color" value="#6b5e2e" aria-label="Warm tint"></label>
+              <label class="color-control"><span class="swatch base"></span><span><b>Base surface</b><small>Deep charcoal foundation</small></span><input id="baseColor" type="color" value="#171717" aria-label="Base surface"></label>
+            </div>
+            <div class="range-row">
+              <div class="range-copy"><b>Ambient tint</b><small>How softly the warm color appears</small></div>
+              <input id="gradientStrength" type="range" min="0" max="24" value="8"><output id="gradientValue">8%</output>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div><span class="section-kicker">03 / SHAPE & FEEL</span><h2>Fine-tune the details</h2><p>Make every corner and surface feel right.</p></div>
+            </div>
+            <div class="range-row"><div class="range-copy"><b>Transparency</b><small>Surface opacity</small></div><input id="opacity" type="range" min="70" max="100" value="90"><output id="opacityValue">90%</output></div>
+            <div class="range-row" id="blurRow"><div class="range-copy"><b>Blur strength</b><small>Frosted glass intensity</small></div><input id="blurStrength" type="range" min="0" max="28" value="12"><output id="blurValue">12 px</output></div>
+            <div class="range-row"><div class="range-copy"><b>Corner roundness</b><small>From neat to extra soft</small></div><input id="radius" type="range" min="8" max="28" value="18"><output id="radiusValue">18 px</output></div>
+            <div class="segmented-wrap"><span class="field-title">Interface density</span><div class="segmented" id="densityGroup"><button class="chosen" data-density="cozy">Cozy</button><button data-density="normal">Balanced</button><button data-density="compact">Compact</button></div></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading compact">
+              <div><span class="section-kicker">04 / LAYOUT</span><h2>Your browsing space</h2><p>Set up the browser around your flow.</p></div>
+            </div>
+            <div class="option-row"><div><b>Tab position</b><small>Where your tabs live</small></div><div class="segmented small" id="tabPosition"><button class="chosen" data-position="left">Left</button><button data-position="top">Top</button><button data-position="right">Right</button></div></div>
+            <div class="option-row"><div><b>Always show sidebar</b><small>Keep your shortcuts close</small></div><label class="switch"><input id="sidebarToggle" type="checkbox" checked><span></span></label></div>
+            <div class="option-row"><div><b>Gentle animations</b><small>Small transitions, no extra fuss</small></div><label class="switch"><input id="motionToggle" type="checkbox" checked><span></span></label></div>
+          </section>
+
+          <section class="panel performance-panel">
+            <div class="panel-heading compact">
+              <div><span class="section-kicker">05 / PERFORMANCE</span><h2>Keep it featherlight</h2><p>Good looks, sensible resource use.</p></div>
+              <span class="feather">⌁</span>
+            </div>
+            <div class="option-row"><div><b>Memory saver</b><small>Release resources from idle tabs</small></div><label class="switch"><input id="memorySaver" type="checkbox" checked><span></span></label></div>
+            <div class="option-row"><div><b>Sleep inactive tabs</b><small>Pause background pages after a while</small></div><label class="switch"><input id="sleepTabs" type="checkbox" checked><span></span></label></div>
+            <div class="option-row"><div><b>Reduce visual effects on battery</b><small>Prefer lower GPU and CPU activity</small></div><label class="switch"><input id="reduceEffects" type="checkbox" checked><span></span></label></div>
+            <div class="note"><span>✦</span><p>Blur and animations can use extra GPU resources. Solid mode is the calmest option for older hardware.</p></div>
+          </section>
+        </section>
+
+        <aside class="preview-column">
+          <div class="preview-sticky">
+            <div class="preview-title"><span>YOUR LITTLE WINDOW</span><span class="preview-live"><i></i> LIVE</span></div>
+            <div class="browser-preview" id="browserPreview">
+              <div class="preview-top">
+                <div class="traffic"><i></i><i></i><i></i></div>
+                <span class="preview-brand">perism</span>
+                <span class="preview-menu">···</span>
+              </div>
+              <div class="preview-body">
+                <nav class="preview-sidebar" id="previewSidebar">
+                  <div class="mini-workspace active">✳</div><div class="mini-workspace">⌂</div><div class="mini-workspace">♡</div><div class="mini-workspace">▦</div>
+                  <div class="mini-spacer"></div><div class="mini-workspace">⚙</div><div class="mini-avatar">r</div>
+                </nav>
+                <div class="preview-page">
+                  <div class="preview-tabs"><span class="tab active">✳ &nbsp; New tab</span><span class="tab">◌ &nbsp; Notes</span><span class="tab-plus">+</span></div>
+                  <div class="address"><span>⌕</span><span>Search or enter address</span><span class="lock">◇</span></div>
+                  <div class="welcome"><span class="welcome-icon">✳</span><small>A LITTLE SPACE ON THE INTERNET</small><h3>Good to see you.</h3><p>Where shall we wander today?</p>
+                    <div class="search-mock">⌕ &nbsp; Search the web <span>↵</span></div>
+                    <div class="quick-links"><span>◈<small>Design</small></span><span>⌘<small>Projects</small></span><span>♡<small>Saved</small></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption"><span class="caption-dot"></span> Changes update as you make them.</div>
+            <div class="config-card">
+              <div class="config-head"><div><b>perism.toml</b><small>Your setup, one tiny file.</small></div><span class="file-icon">⌘</span></div>
+              <div class="config-code" id="configSnippet"><span>[appearance]</span><br>mode = "glass"<br>base = "#171717"<br>accent = "#a51d32"<br>blur_strength = 12</div>
+              <button class="export-button" id="exportConfig">↓ &nbsp; Export configuration</button>
+              <button class="reset-button" id="resetConfig">Reset to defaults</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer class="footer"><span>PERISM / PERSONALIZATION STUDIO</span><span>Made to feel like yours <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
