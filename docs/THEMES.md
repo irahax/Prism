@@ -1,103 +1,61 @@
-# Theme and Configuration System
+# Visual System
 
-## Design direction
+## Reference composition
 
-Perism should combine Zen Browser's calm, workspace-oriented layout with a distinct Percent identity. It should feel polished and welcoming without becoming crowded or visually noisy.
+The primary reference is a wide, dark music-player window with three cooperating regions:
 
-The browser chrome is highly customizable. Web page content remains untouched unless the user explicitly enables a site-specific feature.
+1. **Horizon:** left-side landscape, album cover, and track identity.
+2. **Side panel:** synchronized Lyrics or the playback Queue.
+3. **Player bar:** a floating horizontal control surface near the bottom.
 
-## Three material modes
+The application remains a normal resizable window. The desktop panel and window decorations remain under the user's desktop environment.
 
-### Glass
+## Visual language
 
-Translucent layered surfaces, restrained highlights, subtle borders, and moderate transparency. Use only where the operating system compositor supports it.
+- Dark, low-noise surfaces.
+- Cover-driven accent colors rather than a fixed brand color in every track.
+- A restrained glow concentrated around the album cover and horizon.
+- Thin landscape ridges with depth and subtle motion.
+- Large, readable lyric lines with a clear active-line state.
+- Rounded player controls with a translucent surface and a quiet border.
+- Strong contrast for text and transport controls.
 
-### Blur
+Glass belongs on the floating player controls and small navigation elements. Text-heavy panels should stay opaque enough to remain readable.
 
-Frosted surfaces with adjustable backdrop blur. Blur is limited to browser UI panels; it must never be applied across the web page itself. Strength can be reduced automatically on weak GPUs.
+## Layout behavior
 
-### Solid
+- At wide sizes, Horizon and the side panel sit side by side.
+- At compact sizes, the side panel may move below Horizon or become a tabbed view.
+- The player bar remains horizontally centered and must not cover essential controls.
+- Resizing must not crop the cover or lyric lines.
+- Fullscreen is never forced on startup.
 
-Opaque surfaces with no backdrop blur. This is the lowest-effect mode and the safest fallback for unsupported compositors or low-power hardware.
+## Color
 
-## Customization surface
+The default fallback is a deep forest surface with a soft green accent. When embedded cover art is available, a dominant color may tint the Horizon glow and selected controls.
 
-Users should be able to customize:
+Suggested fallback tokens:
 
-- Theme mode and color palette
-- Accent color and selected-state color
-- Main surfaces, raised surfaces, borders, and text
-- Optional warm gradient tint
-- Transparency and blur amount
-- Corner radius, shadow, and border thickness
-- Sidebar position, width, and collapse rules
-- Tab orientation, spacing, and compactness
-- Toolbar buttons and their order
-- Icon style and scale
-- Font family and size
-- Animation level and reduced-motion behavior
-- New-tab background and workspace-specific appearance
+- Background: #07170B
+- Surface: #101F14
+- Raised surface: #1B2B20
+- Primary text: #E5EAE4
+- Secondary text: #AAB5AA
+- Accent: #8DDB79
 
-## One-file configuration
+Colors derived from artwork must be adjusted for contrast. Do not use a raw average color as text color.
 
-The main file is `perism.toml`. It should be readable, commented, schema-validated, and safe to edit by hand.
+## Motion and performance
 
-The GUI settings studio writes to the same settings model. Changes made in the file are watched and hot-reloaded. Invalid edits show the exact key and line where possible, then keep the last valid configuration.
+- Horizon animation runs only while playback is active and only at a bounded frame rate.
+- Pause and stop freeze the landscape.
+- Reduced-motion mode disables or greatly limits movement.
+- Avoid full-window blur, particle storms, and multiple high-resolution shader layers.
+- Prefer opacity and small translations over expensive blur and distortion.
+- Every visual effect must have a static fallback.
 
-Secrets, passwords, session cookies, API tokens, and encryption keys must never be stored in this file.
+## Configuration
 
-See [../config/perism.example.toml](../config/perism.example.toml).
+config/prism.example.toml documents planned preferences. It is not yet a live configuration parser. The GUI and TOML file must eventually share one validated settings model; until then, implementation defaults remain in the application source.
 
-## Theme packages
-
-A theme package may contain:
-
-- `theme.toml` — design tokens and layout defaults
-- `assets/` — optional backgrounds and icons
-- `preview.png` — theme preview
-
-Theme packages must not execute arbitrary scripts. Advanced CSS-like customization should use a documented, restricted token and component system rather than unrestricted code execution.
-
-## Default visual tokens
-
-The initial Perism identity should use a deep charcoal foundation, low-contrast warm tint, and a restrained accent. The exact values are editable by the user.
-
-- Base surface: `#171717`
-- Warm gradient tint: `#6B5E2E`
-- Gradient direction: bottom to top
-- Gradient intensity: very low by default
-
-## Example configuration
-
-```toml
-[appearance]
-mode = "glass" # glass | blur | solid
-base = "#171717"
-accent = "#A51D32"
-warm_tint = "#6B5E2E"
-gradient_direction = "bottom-to-top"
-gradient_strength = 0.08
-opacity = 0.90
-blur_strength = 18
-corner_radius = 16
-shadow = "soft"
-
-[layout]
-tab_position = "left" # left | top | right
-sidebar_width = 248
-compact_mode = false
-show_bookmarks_bar = false
-show_status_bar = false
-
-[motion]
-preset = "subtle" # off | subtle | full
-reduced_motion = "system"
-
-[performance]
-memory_saver = true
-sleep_background_tabs = true
-hardware_acceleration = "auto"
-limit_animated_backgrounds = true
-```
-
-The example values are design defaults, not hard limits. The application must validate numeric ranges and unsupported options before applying them.
+See the performance requirements in ARCHITECTURE.md.

@@ -1,68 +1,56 @@
 # Roadmap
 
-The roadmap is milestone-based. A feature is complete only when it is implemented, tested, and documented.
+A milestone is complete only when its behavior is implemented, exercised, and documented.
 
-## M0 — Foundation
+## M0 — Replace the browser concept with Prism Player
 
-- [ ] Confirm CEF Chrome Runtime branch and binary distribution.
-- [ ] Build a minimal native Perism window using CEF Views.
-- [ ] Add navigation, address/search field, and a single tab.
-- [ ] Add process lifecycle and clean shutdown.
-- [ ] Add CI builds for Linux, Windows, and macOS.
-- [ ] Document engine version and third-party licenses.
+- [x] Define Prism as a lightweight music-player project.
+- [x] Replace browser-specific product documentation.
+- [x] Establish Qt 6 / QML / Qt Multimedia as the application stack.
+- [x] Add an initial native application and Horizon-oriented UI scaffold.
+- [x] Add local playback, queue, embedded artwork, and LRC foundations.
+- [ ] Build and run on Debian 13 and record the actual dependency/runtime behavior.
 
-**Exit gate:** the same source tree builds and runs a minimal browser window on all three desktop platforms.
+**Exit gate:** a clean Linux build opens a resizable Prism window and plays a selected local track.
 
-## M1 — Core browser
+## M1 — Reliable playback
 
-- [ ] Multi-tab model and session restore.
-- [ ] Browser profiles with isolated storage.
-- [ ] Bookmarks, history, and downloads.
-- [ ] PDF viewing and permission prompts.
-- [ ] Basic extension install/disable/remove proof of concept.
-- [ ] Initial performance and memory measurements.
+- [ ] Validate common audio formats on Debian 13.
+- [ ] Handle decoder errors and unsupported files clearly.
+- [ ] Add queue persistence and playlist editing.
+- [ ] Add shuffle, repeat, and playback restoration.
+- [ ] Test long playback sessions and repeated track changes.
 
-**Exit gate:** stable everyday navigation and profile separation.
+## M2 — Horizon visual quality
 
-## M2 — Perism interface
+- [ ] Measure Canvas rendering cost on low-power GPUs.
+- [ ] Add true audio-spectrum data behind a bounded visualizer interface.
+- [ ] Add reduced-motion and visual-quality settings.
+- [ ] Improve cover-color extraction and contrast handling.
+- [ ] Add compact window behavior without forcing fullscreen.
 
-- [ ] Zen-inspired vertical sidebar and tabs.
-- [ ] Workspaces and tab groups.
-- [ ] Split view.
-- [ ] Command palette.
-- [ ] Glass, Blur, and Solid modes.
-- [ ] Settings studio and live configuration reload.
-- [ ] Keyboard shortcut editor.
+## M3 — Desktop integration
 
-**Exit gate:** the browser shell is recognizably Perism and remains usable with effects disabled.
+- [ ] Implement MPRIS on Linux.
+- [ ] Support media keys and desktop notifications.
+- [ ] Add tray integration where supported.
+- [ ] Remember window geometry and user preferences.
+- [ ] Test under Wayland and X11.
 
-## M3 — Personal data
+## M4 — Library and audio tools
 
-- [ ] Import wizard and portable bookmark import.
-- [ ] Chromium-family import adapters.
-- [ ] Firefox-family import adapters.
-- [ ] Safari import adapter on macOS.
-- [ ] Local password vault and password generator.
-- [ ] Password import with local-only processing.
+- [ ] Scan selected music folders.
+- [ ] Add library search, albums, artists, and playlists.
+- [ ] Add device selection and audio-output settings.
+- [ ] Evaluate equalizer and normalization with CPU and audio-quality tests.
 
-**Exit gate:** import reports are accurate, repeatable, and do not expose credentials.
+## M5 — Optional sources and cross-platform
 
-## M4 — Privacy and polish
-
-- [ ] Site permission dashboard.
-- [ ] Tracking-protection controls.
-- [ ] Reader mode and picture-in-picture.
-- [ ] Download safety information.
-- [ ] Accessibility and reduced-motion audit.
-- [ ] Low-memory tuning and profiling.
-
-## M5 — Optional account and sync
-
-- [ ] Perism Account sign-in and recovery design.
-- [ ] Encrypted sync for settings, bookmarks, and workspaces.
-- [ ] Conflict resolution and device management.
-- [ ] Separate threat model and security review before password sync.
+- [ ] Define source adapters before adding remote services.
+- [ ] Evaluate Navidrome and Jellyfin support.
+- [ ] Add other online sources only with documented compatibility and permissions.
+- [ ] Add Windows and macOS builds after Linux behavior is stable.
 
 ## Release rule
 
-Do not claim Chrome Web Store parity, support for all ten import sources, or secure password synchronization until each capability has passed its own compatibility and security tests.
+Do not advertise MPRIS, streaming integrations, true spectrum analysis, persistent library features, or cross-platform support until each is implemented and tested.

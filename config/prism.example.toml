@@ -1,0 +1,40 @@
+# Prism user configuration
+# Copy to the platform's Prism config directory as prism.toml.
+# Preferences only: never put credentials, tokens, or private media data here.
+
+[window]
+width = 1366
+height = 768
+fullscreen_on_start = false
+remember_geometry = true
+
+[appearance]
+mode = "dark" # dark | light
+accent = "cover" # cover | "#8DDB79" | another CSS hex color
+surface = "#091A0D"
+surface_raised = "#17231A"
+glass_opacity = 0.90
+corner_radius = 22
+
+[horizon]
+enabled = true
+motion = "playing" # off | playing | always
+frame_rate = 20
+ridge_count = 22
+glow_strength = 0.55
+
+[lyrics]
+font_size = 22
+highlight_current_line = true
+auto_scroll = true
+default_extension = "lrc"
+
+[playback]
+volume = 0.80
+resume_last_track = false
+gapless = false
+
+[performance]
+reduced_motion = "system"
+pause_visualizer_when_paused = true
+limit_background_work = true

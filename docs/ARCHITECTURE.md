@@ -1,146 +1,104 @@
 # Architecture
 
-## 1. Technical direction
+## 1. Product boundary
 
-Perism is planned as a native desktop application using:
+Prism is a native desktop music player. The first implementation is Linux-first and uses local media files. It does not embed Chromium, host web pages, require a user account, or run a network catalogue in the background.
 
-- **CEF 3 — Chrome Runtime** as the Chromium integration layer.
-- **Blink** for page rendering and **V8** for JavaScript.
-- **CEF Views** for the browser window and custom browser-chrome UI.
-- **C++ and CMake** for the shared native application and build system.
-- **SQLite** for non-secret local browser data.
-- A platform secure-storage adapter for protecting vault keys and other secrets.
+The initial UI reproduces the product composition from the design brief:
 
-This is a deliberate choice for a browser product. The CEF Chrome Runtime exposes more of the Chrome browser layer, including extension and autofill-related functionality, than a minimal embedded web view. The Chrome Runtime requires the Views framework and does not provide off-screen rendering, so Perism's window and UI architecture must be designed around that constraint.
+- Horizon stage on the left.
+- Lyrics or Queue panel on the right.
+- Floating horizontal player bar near the bottom.
+- Small top navigation for Horizon, Lyrics, and Queue.
+- A normal resizable application window; fullscreen is optional and not part of the default flow.
 
-CEF should be consumed through versioned binary distributions during normal development. Building Chromium itself is a separate, expensive maintenance task and is not part of the everyday developer workflow.
+## 2. Technology
 
-## 2. Layer boundaries
+- **C++20** for playback state and local media handling.
+- **Qt 6 Multimedia** for decoding and audio output.
+- **Qt Quick / QML** for the interface.
+- **CMake** for configuration and packaging.
+- **QML Canvas** for the first procedural Horizon landscape.
 
-### Application shell
+Qt Multimedia delegates codec support to the platform media backend. On Linux, supported formats depend on the installed Qt Multimedia and GStreamer components.
 
-Owns the application lifecycle, windows, menus, keyboard routing, command palette, settings window, and global UI state.
+## 3. Runtime layers
 
-### Perism Core
+### UI layer — src/qml/
 
-Contains product logic independent of the rendering engine:
+QML owns layout, interaction, animations, and visual presentation. Components are deliberately separated:
 
-- Tab and workspace models
-- Browser-profile registry
-- Navigation state
-- Bookmarks and history
-- Downloads
-- Session restore
-- Import/export orchestration
-- Permissions and privacy preferences
-- Theme and configuration services
-- Password-manager interface
-- Sync interface
+- Main.qml — application window, navigation, file dialogs, and page composition.
+- HorizonView.qml — cover-art focal point and procedural landscape.
+- LyricsPanel.qml — timed lyric presentation.
+- QueuePanel.qml — current playback queue.
+- PlayerBar.qml — transport controls, seek, and volume.
 
-### Engine adapter
+The UI must not perform blocking file reads or audio decoding.
 
-The only layer that directly depends on CEF. It translates Perism Core requests into CEF operations and reports engine events back to the core.
+### Playback controller — src/PlayerController.*
 
-The adapter should expose narrow interfaces such as:
+The C++ controller owns QMediaPlayer and QAudioOutput. It exposes a small QML-facing API for:
 
-- `BrowserInstance`
-- `BrowserContext`
-- `NavigationController`
-- `DownloadController`
-- `ExtensionController`
-- `PermissionPrompt`
+- Queue management and track selection.
+- Play, pause, next, previous, and seeking.
+- Position, duration, volume, current title, and artist.
+- Embedded cover-art extraction when media metadata provides it.
+- Loading and timing user-selected LRC files.
 
-CEF types must not leak into general feature code.
+The controller is the source of truth for playback state. QML observes properties and sends commands; it does not create a second playback state machine.
 
-### UI
+### Platform integration
 
-Uses CEF Views for the browser shell. Reusable components should include:
+Platform-specific integrations are deferred behind explicit interfaces. Linux MPRIS, notifications, media keys, and window-manager behavior should be added without coupling the visual components to D-Bus.
 
-- Vertical tab rail
-- Workspace switcher
-- Address and search field
-- Navigation controls
-- Tab context menu
-- Command palette
-- Split-view divider
-- Download popover
-- Settings studio
-- Profile and account switcher
+## 4. Horizon rendering
 
-The visual system is specified in [THEMES.md](THEMES.md).
+The first Horizon renderer is procedural and intentionally modest:
 
-### Platform adapters
+- A small number of ridges, drawn with QML Canvas.
+- A restrained radial glow behind the cover.
+- A low update rate while audio is playing.
+- No continuous timer while paused or stopped.
+- Reduced-motion and disabled modes.
 
-Keep operating-system-specific integration out of shared feature code:
+The initial landscape is time-driven ambient motion, not a measured audio spectrum. A later visualizer may consume bounded audio-level data from the playback pipeline. It must not move decoding or expensive analysis onto the UI thread.
 
-- Linux: Secret Service / desktop keyring integration, compositor-aware window effects, desktop notifications, file associations.
-- Windows: DPAPI or Windows credential facilities, native window effects, notifications, installer integration.
-- macOS: Keychain, native window effects, notifications, app bundle and signing integration.
+The album cover is presented as the visual focal point. If embedded art is absent, Prism uses a generated in-app placeholder rather than downloading artwork.
 
-A feature should call the platform interface, not use OS-specific APIs directly.
+## 5. Lyrics
 
-## 3. Data and profiles
+Prism's first lyric format is timestamped LRC. The controller parses timestamps into an ordered list of (time_ms, text) entries. The current line is the last entry whose timestamp is not greater than the playback position.
 
-Each browser profile has an isolated data directory and independent cookies, history, bookmarks, permissions, extensions, and session state. Private windows use temporary contexts and must not write normal browsing history.
+Lyrics are loaded only from a file selected by the user. No lyric scraping or remote lookup is performed by the initial prototype.
 
-Use SQLite for structured, non-secret data. The password vault is a separate subsystem and must never store plaintext credentials in ordinary settings or logs.
+## 6. Data and configuration
 
-## 4. Password vault and sync boundary
+- User preferences belong in the platform configuration directory.
+- Cached cover images belong in the platform cache directory and can be recreated.
+- The queue and playback metadata are in-memory in the first prototype.
+- The example TOML file documents intended preferences; it is not yet a live configuration parser.
 
-The vault should use a reviewed cryptographic library and platform secure storage. Do not invent encryption algorithms or store a master key in `perism.toml`.
+Secrets and account tokens are outside the project's current scope.
 
-Local vault operation must work without creating a Perism account. Optional synchronization is a separate service. Password synchronization, if enabled in a later milestone, must use client-side encryption so the sync service cannot read vault contents.
+## 7. Performance rules
 
-## 5. Theme and configuration
+- Do not create a permanent animation timer when playback is idle.
+- Keep the Horizon frame rate bounded.
+- Keep the ridge count and Canvas work bounded.
+- Do not blur the entire window or stack multiple large translucent layers.
+- Do not perform file I/O, metadata extraction, or LRC parsing on the QML render thread.
+- Profile startup, idle CPU, playback CPU, and resident memory on low-memory hardware before setting release claims.
 
-All visual settings flow through one typed settings model. Sources of changes are:
+## 8. Future module boundaries
 
-1. The graphical settings studio
-2. The user's `perism.toml`
-3. An installed theme package
+As the project grows, keep these concerns separate:
 
-All three are validated before applying. Invalid configuration must produce a clear diagnostic and retain the last known-good settings.
+- Prism::Playback — playback engine and queue.
+- Prism::Lyrics — local and optional provider-backed lyrics.
+- Prism::Visuals — Horizon and future visualizers.
+- Prism::Desktop — MPRIS, media keys, notifications, and tray.
+- Prism::Library — scanning and browsing local music folders.
+- Prism::Settings — validated configuration and theme tokens.
 
-See [THEMES.md](THEMES.md).
-
-## 6. Performance
-
-Performance is a product requirement, not a late optimization:
-
-- Lazy-create nonessential panels.
-- Keep background work event-driven.
-- Suspend or discard idle background tabs with a recoverable session state.
-- Make animation and blur strength adjustable.
-- Avoid full-window blur and large animated layers.
-- Keep startup work minimal.
-- Measure cold start, tab creation, idle RAM, active-tab RAM, and CPU wakeups in CI or reproducible test runs.
-
-The browser must never reduce security isolation merely to save memory.
-
-## 7. Cross-platform build strategy
-
-Use CMake presets and a shared source tree. Build on native CI runners for Linux, Windows, and macOS; each runner packages the matching CEF distribution and platform resources.
-
-Suggested release artifacts:
-
-- Linux: AppImage and distribution packages where maintainable.
-- Windows: signed installer.
-- macOS: signed and notarized DMG/application bundle.
-
-Start with x86_64 desktop builds. Add ARM64 after the runtime, dependency, and performance matrix is stable.
-
-## 8. Engine update policy
-
-CEF tracks Chromium release branches, but its binary distribution cadence is not identical to Chromium's. Track the selected CEF branch, Chromium security releases, known CEF regressions, and the date of the last tested build. A browser release must not silently ship a stale engine.
-
-## 9. Prototype acceptance gates
-
-Before implementing the full feature set, prove all of the following:
-
-- One CEF Chrome Runtime window starts and shuts down cleanly.
-- Navigation, back/forward, downloads, PDF viewing, and permission prompts work.
-- Two independent browser profiles do not share cookies or local storage.
-- The custom Perism Views UI can host the required tab and workspace layout.
-- Extension installation and persistence are tested with a small compatibility suite.
-- A native build succeeds on Linux, Windows, and macOS.
-- The application can run using prebuilt CEF binaries without building Chromium from source.
+Do not introduce a service or abstraction until a real implementation needs it.
