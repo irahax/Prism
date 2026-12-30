@@ -1,110 +1,89 @@
 # Feature Specification
 
-This document describes the intended product scope. Items are planned until implemented and tested.
+This document separates the current prototype from future product goals.
 
-## Navigation and tabs
+## Core composition
 
-- Vertical tabs with compact and expanded states.
-- Optional horizontal tab strip.
-- Pin, mute, duplicate, close-other, and reopen-closed-tab actions.
-- Drag-and-drop tab ordering.
-- Tab groups with custom names and colors.
-- Automatic session restore.
-- Per-tab loading, audio, permission, and crash states.
-- Quick tab search and keyboard navigation.
+- Horizon stage with a cover-art focal point.
+- Lyrics and Queue panels beside the stage.
+- Floating horizontal player bar.
+- Top-level Horizon / Lyrics / Queue navigation.
+- Resizable window, never fullscreen-only.
+- Dark presentation with cover-derived accent color where embedded art exists.
 
-## Zen-inspired workflows
+## Playback
 
-- Workspaces with their own tab collections.
-- Split view with two or more pages.
-- Compact mode that hides browser chrome until needed.
-- Focus mode with fewer distractions.
-- Command palette for tabs, bookmarks, history, settings, and actions.
-- A customizable new-tab page.
-- Sidebar panels for bookmarks, history, downloads, and optional web apps.
+### Prototype scope
 
-## Appearance and personalization
+- Open multiple local audio files.
+- Keep a visible in-memory queue.
+- Play, pause, next, previous, and seek.
+- Adjust output volume.
+- Show title and artist metadata when the file provides it.
+- Show embedded cover art when available.
+- Show a clear empty state when no file is loaded or metadata is missing.
 
-- Glass, Blur, and Solid material modes.
-- Accent color, surfaces, gradients, opacity, blur strength, borders, shadows, and corner radii.
-- Sidebar position, width, and collapsed behavior.
-- Vertical or horizontal tabs.
-- Toolbar layout and button visibility.
-- Typography, icon size, density, spacing, and compactness.
-- Motion presets and reduced-motion support.
-- Custom backgrounds and per-workspace themes.
-- A theme editor and import/exportable theme packages.
-- One human-editable `perism.toml` configuration file with hot reload.
+### Later
 
-## Everyday browser features
+- Local music-folder library and search.
+- Persistent playlists and playback history.
+- Gapless playback after format/backend validation.
+- Output-device selection and per-device settings.
+- Replay gain and audio normalization.
+- Equalizer and other DSP only after CPU and audio-quality testing.
 
-- Bookmarks, folders, tags, and search.
-- History with date and domain filters.
-- Download manager with pause/resume where supported by the engine.
-- PDF viewer and print.
-- Reader mode.
-- Picture-in-picture.
-- Find in page.
-- Spellcheck and language preferences.
-- Search engine manager.
-- Site permissions and per-site settings.
-- Notifications and permission controls.
-- Restore closed tabs and previous sessions.
+## Lyrics
 
-## Extensions
+### Prototype scope
 
-- Extension manager with enable, disable, update, and remove actions.
-- Install from supported extension packages or trusted sources.
-- Per-extension permission visibility.
-- Compatibility checks and a documented supported-API matrix.
-- Extensions must be isolated by browser profile.
+- Load a user-selected .lrc file.
+- Parse minute/second timestamps and millisecond fractions.
+- Highlight the line matching the current playback position.
+- Scroll the active line into view.
+- Display an explicit empty state if no lyrics are loaded.
 
-The prototype must verify the CEF Chrome Runtime extension path before Perism advertises broad Chrome Web Store compatibility.
+### Later
 
-## Privacy and security
+- Plain-text lyrics.
+- Multiple lyric candidates from optional providers.
+- User correction and offset adjustment.
+- Second-vocal and translation tracks.
+- Lyrics search only as an explicit user action.
 
-- Tracking protection with selectable levels.
-- Third-party cookie controls.
-- HTTPS-only preference where practical.
-- Site permission dashboard.
-- Clear browsing data by category and time range.
-- Private windows and temporary profiles.
-- Secure DNS configuration.
-- Download warnings and file-origin visibility.
-- Built-in password manager with an explicit vault lock.
-- No telemetry by default; any optional diagnostics must be opt-in and documented.
+## Visuals
 
-## Password manager
+### Prototype scope
 
-- Encrypted local vault.
-- Password generation.
-- Autofill with explicit user control.
-- Search, tags, and folders.
-- Duplicate and weak-password checks performed locally.
-- Import from supported browser exports.
-- Vault lock timeout and manual lock.
-- Export with a clear warning that exported files may be unencrypted.
-- Passkey support only after runtime and platform compatibility tests.
+- Procedural Horizon landscape.
+- Album art as a visual focal point.
+- Cover-derived accent color where artwork is available.
+- Bounded animation while playing.
+- Static presentation while paused or stopped.
 
-## Accounts and sync
+### Later
 
-- Local browsing must not require an online account.
-- Optional Perism Account for syncing preferences and selected browser data.
-- Multiple local browser profiles remain independent of the Perism Account.
-- Sync selection by category.
-- Client-side encryption for sensitive synchronized data.
-- Recovery and account deletion flows must be documented before public release.
+- True audio-spectrum input.
+- Alternative stage designs.
+- User-selectable backdrops.
+- More refined transitions and cover animations.
+- Per-stage animation quality controls.
 
-## Performance controls
+## Desktop integration — planned
 
-- Memory saver.
-- Sleeping background tabs.
-- Startup behavior controls.
-- Hardware acceleration setting with safe automatic default.
-- Blur and animation quality controls.
-- Per-profile extension startup controls.
-- A diagnostics page showing memory use, active tabs, and extension load status.
+- MPRIS media-player interface on Linux.
+- Desktop notifications and media keys.
+- Tray control where a desktop environment supports it.
+- Remembered window geometry.
+- Optional compact player window.
 
-## Not in the first milestone
+## Online sources — out of initial scope
 
-The first prototype should not attempt to ship every feature. It should prove the engine, window, navigation, profiles, custom UI, config reload, and native builds first. Security-sensitive features such as password sync and broad extension compatibility follow only after focused testing.
+The initial prototype does not connect to YouTube Music, Spotify, SoundCloud, Navidrome, Jellyfin, or any other online service. Each future source requires an explicit design, compatibility work, and user-facing source status. Prism must not imply that a service is supported before it is implemented and tested.
+
+## Explicit non-goals
+
+- No embedded browser or web engine.
+- No full-screen-only interface.
+- No always-running background visualizer.
+- No account requirement.
+- No remote lyric fetching in the first milestone.
