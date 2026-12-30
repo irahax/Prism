@@ -265,6 +265,14 @@ void PlayerController::updateMetadata()
     else if (!author.isEmpty())
         m_artist = author;
 
+    if (m_currentIndex >= 0 && m_currentIndex < m_queue.size()) {
+        QVariantMap item = m_queue.at(m_currentIndex).toMap();
+        item.insert(QStringLiteral("title"), m_title);
+        item.insert(QStringLiteral("artist"), m_artist);
+        m_queue[m_currentIndex] = item;
+        emit queueChanged();
+    }
+
     QImage cover = metadata.value(QMediaMetaData::CoverArtImage).value<QImage>();
     if (cover.isNull())
         cover = metadata.value(QMediaMetaData::ThumbnailImage).value<QImage>();

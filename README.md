@@ -6,7 +6,7 @@ Prism is a native music-player project for Linux desktops. Its main view pairs a
 
 The design reference is the Horizon / Lyrics / Queue composition shown in the project brief. Prism uses its own implementation and visual assets.
 
-> **Project status:** early playable prototype. Local-file playback, queue controls, embedded cover-art display, and LRC lyrics are being established first. Network catalogues, streaming services, MPRIS, and a true audio-spectrum visualizer are not shipped yet.
+> **Project status:** initial implementation; a clean build and runtime test have not yet been completed. The current source establishes local-file playback, queue controls, embedded-cover display, and LRC lyrics. Network catalogues, streaming services, MPRIS, and a true audio-spectrum visualizer are not shipped yet.
 
 ## Product direction
 
@@ -35,7 +35,7 @@ Install the development tools and Qt modules:
 
 ~~~bash
 sudo apt update
-sudo apt install -y build-essential cmake ninja-build qt6-base-dev qt6-declarative-dev qt6-multimedia-dev qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-dialogs qml6-module-qtquick-layouts qml6-module-qtquick-window
+sudo apt install -y build-essential cmake ninja-build qt6-base-dev qt6-declarative-dev qt6-multimedia-dev
 ~~~
 
 Configure and build:
