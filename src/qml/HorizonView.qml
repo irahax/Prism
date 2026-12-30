@@ -11,23 +11,24 @@ Item {
     property bool playing: false
     property real phase: 0
 
-    Canvas {
-        id: landscape
+    Rectangle {
         anchors.fill: parent
-        renderTarget: Canvas.FramebufferObject
-        antialiasing: false
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#07190B" }
+            GradientStop { position: 0.48; color: "#123519" }
+            GradientStop { position: 0.72; color: "#0A2410" }
+            GradientStop { position: 1.0; color: "#06160B" }
+        }
+    }
+
+    Canvas {
+        id: glowLayer
+        anchors.fill: parent
+        renderStrategy: Canvas.Threaded
 
         onPaint: {
             const ctx = getContext("2d")
             ctx.clearRect(0, 0, width, height)
-
-            const background = ctx.createLinearGradient(0, 0, 0, height)
-            background.addColorStop(0.0, "#07190B")
-            background.addColorStop(0.48, "#123519")
-            background.addColorStop(0.72, "#0A2410")
-            background.addColorStop(1.0, "#06160B")
-            ctx.fillStyle = background
-            ctx.fillRect(0, 0, width, height)
 
             const glow = ctx.createRadialGradient(
                 width * 0.53, height * 0.47, 8,
@@ -38,13 +39,27 @@ Item {
             glow.addColorStop(1.0, Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.0))
             ctx.fillStyle = glow
             ctx.fillRect(0, 0, width, height)
+        }
+    }
 
-            const horizon = height * 0.65
-            const ridgeCount = 25
+    Canvas {
+        id: landscape
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: parent.height * 0.37
+        renderStrategy: Canvas.Threaded
+        antialiasing: false
+
+        onPaint: {
+            const ctx = getContext("2d")
+            ctx.clearRect(0, 0, width, height)
+
+            const ridgeCount = 21
             for (let ridge = 0; ridge < ridgeCount; ++ridge) {
                 const depth = ridge / ridgeCount
-                const baseY = horizon + ridge * (height * 0.009)
-                const amplitude = 1.8 + depth * 7.0
+                const baseY = 3 + ridge * (height * 0.026)
+                const amplitude = 1.6 + depth * 6.8
 
                 ctx.beginPath()
                 for (let x = 0; x <= width; x += 8) {
@@ -62,13 +77,19 @@ Item {
                 ctx.lineWidth = 0.75 + depth * 0.35
                 ctx.stroke()
             }
+        }
+    }
 
-            const horizonLine = ctx.createLinearGradient(0, horizon, width, horizon)
-            horizonLine.addColorStop(0.0, "rgba(126, 212, 112, 0.02)")
-            horizonLine.addColorStop(0.5, "rgba(190, 245, 169, 0.72)")
-            horizonLine.addColorStop(1.0, "rgba(126, 212, 112, 0.02)")
-            ctx.fillStyle = horizonLine
-            ctx.fillRect(0, horizon - 1, width, 2)
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        y: parent.height * 0.65
+        height: 1
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0.0; color: "#117EBC52" }
+            GradientStop { position: 0.5; color: "#A9E8A0" }
+            GradientStop { position: 1.0; color: "#117EBC52" }
         }
     }
 
@@ -157,6 +178,7 @@ Item {
                 opacity: 0.82
                 font.pixelSize: coverFrame.width * 0.55
                 font.weight: Font.Black
+                visible: root.coverUrl.toString().length === 0
             }
         }
 
@@ -179,6 +201,9 @@ Item {
         font.letterSpacing: 2
     }
 
-    Component.onCompleted: landscape.requestPaint()
-    onAccentChanged: landscape.requestPaint()
+    Component.onCompleted: {
+        glowLayer.requestPaint()
+        landscape.requestPaint()
+    }
+    onAccentChanged: glowLayer.requestPaint()
 }

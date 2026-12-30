@@ -158,13 +158,12 @@ void PlayerController::next()
 
 void PlayerController::previous()
 {
-    if (m_position > 5000) {
+    if (m_position > 5000 || m_currentIndex <= 0) {
         seek(0);
         return;
     }
 
-    if (m_currentIndex > 0)
-        playIndex(m_currentIndex - 1);
+    playIndex(m_currentIndex - 1);
 }
 
 void PlayerController::seek(qint64 positionMs)
@@ -255,6 +254,7 @@ void PlayerController::updateMetadata()
     const QString title = metadataString(metadata.value(QMediaMetaData::Title));
     const QString artist = metadataString(metadata.value(QMediaMetaData::ContributingArtist));
     const QString albumArtist = metadataString(metadata.value(QMediaMetaData::AlbumArtist));
+    const QString author = metadataString(metadata.value(QMediaMetaData::Author));
 
     if (!title.isEmpty())
         m_title = title;
@@ -262,6 +262,8 @@ void PlayerController::updateMetadata()
         m_artist = artist;
     else if (!albumArtist.isEmpty())
         m_artist = albumArtist;
+    else if (!author.isEmpty())
+        m_artist = author;
 
     QImage cover = metadata.value(QMediaMetaData::CoverArtImage).value<QImage>();
     if (cover.isNull())

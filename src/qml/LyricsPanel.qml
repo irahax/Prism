@@ -82,6 +82,11 @@ Item {
                         lyricList.positionViewAtIndex(root.controller.currentLyricIndex, ListView.Center)
                 }
             }
+
+            Component.onCompleted: {
+                if (root.controller && root.controller.currentLyricIndex >= 0)
+                    positionViewAtIndex(root.controller.currentLyricIndex, ListView.Center)
+            }
         }
 
         Text {
