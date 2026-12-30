@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Prism Player
+Name[fa]=پخش‌کننده پریزم
+Comment=Light music player with synced lyrics
+Comment[fa]=پخش‌کننده‌ی سبک موسیقی با متن همگام
+Exec=prism-player %F
+Icon=ir.prism.Player
+Terminal=false
+Categories=AudioVideo;Audio;Player;GTK;
+MimeType=audio/mpeg;audio/flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/mp4;audio/aac;audio/x-wav;audio/x-ms-wma;audio/x-aiff;inode/directory;

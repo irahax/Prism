@@ -1,0 +1,33 @@
+name: Prism Player
+on:
+  push:
+    paths: ["player/**", ".github/workflows/player.yml"]
+  pull_request:
+    paths: ["player/**", ".github/workflows/player.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deb:
+    strategy:
+      fail-fast: false
+      matrix:
+        debian: [bookworm, trixie]
+    runs-on: ubuntu-latest
+    container: debian:${{ matrix.debian }}
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config dpkg-dev libgtk-4-dev libgstreamer1.0-dev
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+        working-directory: player
+      - run: ./build-deb.sh
+        working-directory: player
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prism-player-${{ matrix.debian }}
+          path: player/dist/*.deb

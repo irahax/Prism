@@ -1,0 +1,20 @@
+window { color: #f2f1f6; }
+.panel { background: rgba(255,255,255,0.055); border-radius: 18px; }
+.bar { background: rgba(0,0,0,0.32); border-radius: 22px; padding: 8px 14px; }
+button, dropdown > button { background: rgba(255,255,255,0.07); color: #f2f1f6; border: none; box-shadow: none; text-shadow: none; border-radius: 999px; }
+button:hover { background: rgba(255,255,255,0.16); }
+button:checked { background: @accent; color: #101014; }
+.play { background: @accent; color: #101014; min-width: 46px; min-height: 46px; }
+.play:hover { background: shade(@accent, 1.15); }
+entry { background: rgba(255,255,255,0.07); color: #f2f1f6; border: none; border-radius: 999px; }
+listview { background: transparent; }
+listview > row { border-radius: 12px; padding: 6px 10px; }
+listview > row:hover { background: rgba(255,255,255,0.08); }
+listview > row:selected { background: alpha(@accent, 0.28); }
+.title { font-size: 17px; font-weight: bold; }
+.dim { opacity: 0.6; font-size: 12px; }
+.lyric { font-size: 21px; font-weight: bold; opacity: 0.35; padding: 7px 14px; }
+.lyric.active { opacity: 1; font-size: 26px; color: @accent; }
+.lyric.plain { opacity: 0.9; font-size: 17px; font-weight: normal; }
+scale highlight { background: @accent; }
+scale trough { background: rgba(255,255,255,0.15); }
